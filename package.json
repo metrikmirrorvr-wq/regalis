@@ -1,0 +1,20 @@
+{
+  "name": "regalis",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Regalis (nome provisório): canal digital sobre a monarquia, com base de dados, backoffice e recolha diária automática",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "recolher": "node recolha.js",
+    "teste": "node --test test/"
+  },
+  "engines": { "node": ">=20" },
+  "dependencies": {
+    "express": "^4.21.2",
+    "fast-xml-parser": "^4.5.0",
+    "multer": "^2.0.0",
+    "pg": "^8.13.1"
+  }
+}

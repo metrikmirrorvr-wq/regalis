@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Backoffice · Regalis</title>
+<link rel="icon" href="/marca/coroa.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/admin/admin.css">
+</head>
+<body>
+<div id="entrar" class="entrar esconder">
+  <form class="caixa-entrar" id="form-entrar">
+    <svg viewBox="0 0 64 64"><use href="/marca/coroa.svg#coroa"/></svg>
+    <h1>Backoffice</h1>
+    <p class="sub" data-nome>Regalis</p>
+    <label>Palavra-passe<input type="password" name="senha" autocomplete="current-password" required autofocus></label>
+    <button class="b principal">Entrar</button>
+    <p class="erro" id="erro-entrar"></p>
+    <a href="/" class="voltar">← Voltar ao site</a>
+  </form>
+</div>
+
+<div id="app" class="app esconder">
+  <aside class="lado">
+    <a href="/" class="logo" target="_blank"><svg viewBox="0 0 64 64"><use href="/marca/coroa.svg#coroa"/></svg><span data-nome>Regalis</span></a>
+    <nav id="nav">
+      <a href="#painel">Painel</a>
+      <div class="grupo">Conteúdos</div>
+      <a href="#conteudos">Todos os conteúdos</a>
+      <a href="#conteudos?formato=video">Vídeos</a>
+      <a href="#conteudos?formato=documentario">Documentários</a>
+      <a href="#conteudos?formato=foto">Fotografias</a>
+      <a href="#conteudos?formato=documento">Documentos</a>
+      <a href="#conteudos?formato=artigo">Artigos</a>
+      <a href="#conteudos?formato=noticia">Notícias</a>
+      <a href="#conteudos?estado=pendente">Por aprovar <span class="contador" id="n-pendentes"></span></a>
+      <a href="#novo" class="destaque">+ Novo conteúdo</a>
+      <div class="grupo">Canal</div>
+      <a href="#temas">Temas</a>
+      <a href="#programacao">Programação</a>
+      <a href="#fontes">Fontes de recolha</a>
+      <a href="#anuncios">Anúncios</a>
+      <a href="#definicoes">Definições</a>
+      <a href="#recolhas">Histórico de recolhas</a>
+    </nav>
+    <button class="b sair" id="sair">Sair</button>
+  </aside>
+  <main id="principal"></main>
+</div>
+<div id="aviso" class="aviso esconder"></div>
+<script src="/admin/admin.js" type="module"></script>
+</body>
+</html>

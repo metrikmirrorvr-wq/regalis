@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Regalis · O canal da monarquia</title>
+<meta name="description" content="Documentários, vídeos, fotografias e documentos sobre a monarquia portuguesa e as casas reais da Europa.">
+<link rel="icon" href="/marca/coroa.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Cormorant+SC:wght@500;600;700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/estilo.css">
+</head>
+<body>
+
+<div class="topo"><div class="contentor">
+  <span id="data-hoje">&nbsp;</span>
+  <span class="local">Lisboa · Portugal</span>
+</div></div>
+
+<header class="cabecalho">
+  <a href="/" class="marca" aria-label="Página inicial">
+    <svg viewBox="0 0 64 64" aria-hidden="true"><use href="/marca/coroa.svg#coroa"/></svg>
+    <span class="marca-nome" data-nome>Regalis</span>
+    <span class="marca-slogan" data-slogan>O canal da monarquia</span>
+  </a>
+  <div class="filete"><span>✦</span></div>
+  <nav class="menu"><div class="contentor">
+    <a href="#emissao" class="ao-vivo">Em emissão</a>
+    <a href="#noticias">Notícias</a>
+    <a href="#programas">Programas</a>
+    <a href="#documentarios">Documentários</a>
+    <a href="#videoteca">Videoteca</a>
+    <a href="#fotografias">Fotografias</a>
+    <a href="#documentos">Documentos</a>
+    <a href="#projeto">O projeto</a>
+  </div></nav>
+</header>
+
+<div class="ultimas esconder" id="ultimas"><div class="contentor"><b>Últimas</b><div class="fita"><div id="fita"></div></div></div></div>
+
+<main>
+  <!-- EM EMISSÃO -->
+  <div class="contentor" id="emissao">
+    <div class="emissao">
+      <div class="ecra">
+        <div class="video"><span class="no-ar">● No ar</span><div id="leitor"></div></div>
+        <div class="legenda">
+          <div class="prog" id="ecra-prog">A preparar a emissão…</div>
+          <h3 id="ecra-titulo">&nbsp;</h3>
+          <div class="botoes">
+            <button class="botao cheio" id="b-som">Ativar som</button>
+            <button class="botao" id="b-proximo">Próximo</button>
+            <button class="botao" id="b-link">Copiar link</button>
+          </div>
+        </div>
+      </div>
+      <aside class="grelha">
+        <header><h3>Hoje na <span data-nome>Regalis</span></h3><span id="grelha-dia"></span></header>
+        <ol id="grelha"></ol>
+      </aside>
+    </div>
+    <div class="anuncios" id="anuncios"></div>
+  </div>
+
+  <!-- DESTAQUES EDITORIAIS -->
+  <section id="destaques-sec" class="esconder">
+    <div class="contentor">
+      <div class="cab-sec"><div class="sobre">Da redação</div><h2>Em destaque</h2><div class="filete"><span>❦</span></div></div>
+      <div class="destaques" id="destaques"></div>
+    </div>
+  </section>
+
+  <!-- NOTÍCIAS -->
+  <section id="noticias" class="alt">
+    <div class="contentor">
+      <div class="cab-sec"><div class="sobre">Atualizado automaticamente</div><h2>Notícias da Realeza</h2><p id="noticias-info">&nbsp;</p><div class="filete"><span>✦</span></div></div>
+      <div class="filtros" id="filtros-noticias"></div>
+      <div class="noticias" id="lista-noticias"></div>
+      <div class="mais"><button class="botao escuro" id="mais-noticias">Mais notícias</button></div>
+      <p class="estado" style="font-size:14px">As notícias são recolhidas automaticamente do Google Notícias e de canais de referência. Mostramos o título e um resumo curto; cada notícia abre no site que a publicou.</p>
+    </div>
+  </section>
+
+  <!-- PROGRAMAS / TEMAS -->
+  <section id="programas">
+    <div class="contentor">
+      <div class="cab-sec"><div class="sobre">De Portugal para a Europa</div><h2>Programas</h2><p>Reportagens, documentários e arquivo sobre a monarquia portuguesa, com espaço próprio para as casas reais europeias.</p><div class="filete"><span>❦</span></div></div>
+      <div class="temas" id="temas"></div>
+    </div>
+  </section>
+
+  <!-- DOCUMENTÁRIOS -->
+  <section id="documentarios" class="alt">
+    <div class="contentor">
+      <div class="cab-sec"><div class="sobre">Longa duração</div><h2>Documentários</h2><div class="filete"><span>✦</span></div></div>
+      <div class="videos docs-grande" id="lista-documentarios"></div>
+      <div class="mais"><button class="botao escuro" id="mais-documentarios">Ver mais documentários</button></div>
+    </div>
+  </section>
+
+  <!-- VIDEOTECA -->
+  <section id="videoteca">
+    <div class="contentor">
+      <div class="cab-sec"><div class="sobre">Arquivo de vídeo</div><h2>Videoteca</h2><div class="filete"><span>❦</span></div></div>
+      <div class="filtros" id="filtros-videos"></div>
+      <div class="videos" id="lista-videos"></div>
+      <div class="mais"><button class="botao escuro" id="mais-videos">Mais vídeos</button></div>
+    </div>
+  </section>
+
+  <!-- FOTOGRAFIAS -->
+  <section id="fotografias" class="alt">
+    <div class="contentor">
+      <div class="cab-sec"><div class="sobre">Retratos, palácios e cerimónias</div><h2>Fotografias</h2><div class="filete"><span>✦</span></div></div>
+      <div class="filtros" id="filtros-fotos"></div>
+      <div class="galeria" id="lista-fotos"></div>
+      <div class="mais"><button class="botao escuro" id="mais-fotos">Mais fotografias</button></div>
+    </div>
+  </section>
+
+  <!-- DOCUMENTOS -->
+  <section id="documentos">
+    <div class="contentor">
+      <div class="cab-sec"><div class="sobre">Arquivo Real</div><h2>Documentos</h2><p>Cartas, constituições, crónicas e livros antigos, quase todos de domínio público.</p><div class="filete"><span>❦</span></div></div>
+      <div class="documentos" id="lista-documentos"></div>
+      <div class="mais"><button class="botao escuro" id="mais-documentos">Mais documentos</button></div>
+    </div>
+  </section>
+
+  <!-- ANUNCIAR -->
+  <section id="anunciar" class="alt">
+    <div class="contentor">
+      <div class="cab-sec"><div class="sobre">Parcerias</div><h2>Anuncie na <span data-nome>Regalis</span></h2><p>Chegue a um público interessado em história, património e tradição.</p><div class="filete"><span>✦</span></div></div>
+      <div class="planos">
+        <div class="plano"><b>Banner no site</b><p>Espaço publicitário em todas as páginas do canal, no computador e no telemóvel.</p></div>
+        <div class="plano"><b>Patrocínio de programa</b><p>A sua marca associada a um programa da grelha, em exclusivo ou partilhado.</p></div>
+        <div class="plano"><b>Conteúdo de marca</b><p>Um documentário ou reportagem dedicado à sua instituição, casa ou evento.</p></div>
+      </div>
+      <p class="mais" id="contacto-anunciar"></p>
+    </div>
+  </section>
+
+  <!-- O PROJETO -->
+  <section id="projeto">
+    <div class="contentor projeto">
+      <div>
+        <div class="cab-sec" style="text-align:left"><div class="sobre" data-slogan>O canal da monarquia</div><h2>O projeto</h2></div>
+        <div class="texto" id="projeto-texto"></div>
+      </div>
+      <div><h3 style="font-size:26px;color:var(--azul);margin-top:0">Temas</h3><div class="lista-temas" id="lista-temas"></div></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="contentor">
+    <div class="colunas">
+      <div>
+        <div class="marca-nome" data-nome>Regalis</div>
+        <p data-descricao></p>
+      </div>
+      <div>
+        <h5>Navegar</h5>
+        <a href="#emissao">Em emissão</a><a href="#noticias">Notícias</a><a href="#documentarios">Documentários</a><a href="#videoteca">Videoteca</a><a href="#fotografias">Fotografias</a><a href="#documentos">Documentos</a>
+      </div>
+      <div>
+        <h5>Canal</h5>
+        <a href="#projeto">O projeto</a><a href="#anunciar">Anunciar</a>
+        <span id="redes"></span>
+        <a href="/admin" class="admin" style="margin-top:14px">♛ Backoffice</a>
+      </div>
+    </div>
+    <div class="base">
+      <span>© <span id="ano"></span> <span data-nome>Regalis</span>. Notícias e vídeos de terceiros pertencem aos respetivos autores e abrem na fonte original. Fotografias e documentos do Wikimedia Commons com a licença indicada.</span>
+      <span id="atualizado"></span>
+    </div>
+  </div>
+</footer>
+
+<div class="janela esconder" id="janela" role="dialog" aria-modal="true"><div class="caixa"><button class="fechar" aria-label="Fechar">×</button><div id="janela-conteudo"></div></div></div>
+
+<script src="/app.js" type="module"></script>
+</body>
+</html>

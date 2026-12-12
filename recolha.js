@@ -184,13 +184,19 @@ const LEITORES = {
     const sp = { long: "EgQQARgC", medium: "EgQQARgD", short: "EgQQARgB" }[f.config.duracao] || "EgIQAQ%3D%3D";
     const pt = (f.config.idioma || "pt") === "pt";
     const url = `https://www.youtube.com/results?search_query=${encodeURIComponent(f.config.consulta)}&sp=${sp}` + (pt ? "&hl=pt-PT&gl=PT" : "&hl=en-GB&gl=GB");
-    const ctrl = new AbortController(); const t = setTimeout(() => ctrl.abort(), 25000);
-    let html;
-    try {
-      const r = await fetch(url, { signal: ctrl.signal, headers: { "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36", "Accept-Language": pt ? "pt-PT,pt;q=0.9" : "en-GB,en;q=0.9", Cookie: "CONSENT=YES+cb; SOCS=CAI" } });
-      if (!r.ok) throw new Error(`HTTP ${r.status}`);
-      html = await r.text();
-    } finally { clearTimeout(t); }
+    // O YouTube corta ligações quando recebe muitos pedidos seguidos: espaça-os e tenta de novo.
+    const espera = (ms) => new Promise((r) => setTimeout(r, ms));
+    let html, ultimoErro;
+    for (let tentativa = 0; tentativa < 3 && !html; tentativa++) {
+      await espera(tentativa === 0 ? 1500 : 5000 * tentativa);
+      const ctrl = new AbortController(); const t = setTimeout(() => ctrl.abort(), 25000);
+      try {
+        const r = await fetch(url, { signal: ctrl.signal, headers: { "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36", "Accept-Language": pt ? "pt-PT,pt;q=0.9" : "en-GB,en;q=0.9", Cookie: "CONSENT=YES+cb; SOCS=CAI" } });
+        if (!r.ok) throw new Error(`HTTP ${r.status}`);
+        html = await r.text();
+      } catch (e) { ultimoErro = e; } finally { clearTimeout(t); }
+    }
+    if (!html) throw new Error("pesquisa no YouTube falhou: " + (ultimoErro?.cause?.code || ultimoErro?.message || "sem resposta"));
     const videos = extrairPesquisaYoutube(html);
     if (!videos.length) throw new Error("a pesquisa do YouTube não devolveu vídeos");
     return videos.slice(0, f.config.maxVideos || 8).map((v) => ({

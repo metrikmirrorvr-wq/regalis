@@ -51,6 +51,36 @@ function sessaoValida(req) {
 const exigirSessao = (req, res, next) => (sessaoValida(req) ? next() : erro(res, 401, "Sessão terminada. Entre de novo."));
 const tentativas = new Map();
 
+// ---------- acesso reservado (fase de testes) ----------
+// Com a variável SITE_PASSWORD definida, o site inteiro pede uma palavra-passe.
+// O backoffice (/admin) continua com a sua própria palavra-passe.
+const SENHA_SITE = process.env.SITE_PASSWORD || "";
+const marcaAcesso = () => assinar("acesso:" + SENHA_SITE);
+const PAGINA_ACESSO = (erroMsg = "") => `<!DOCTYPE html><html lang="pt-PT"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Acesso reservado</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=EB+Garamond&display=swap" rel="stylesheet">
+<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#14234b;font:17px "EB Garamond",Georgia,serif;color:#221c15}
+form{background:#f6f1e6;border:1px solid #b08d3c;padding:38px 40px;width:340px;text-align:center;display:grid;gap:14px}
+svg{width:52px;height:52px;color:#b08d3c;margin:0 auto}h1{font:600 30px "Cormorant Garamond",serif;color:#14234b;margin:0;letter-spacing:.18em;text-transform:uppercase}
+p{margin:0;color:#6b6258;font-style:italic}input{font:inherit;padding:10px 12px;border:1px solid #e2d8c3;border-radius:4px}
+button{font:600 16px "Cormorant Garamond",serif;letter-spacing:.12em;text-transform:uppercase;background:#14234b;color:#fff;border:0;padding:11px;border-radius:4px;cursor:pointer}.e{color:#a02020;font-style:normal;min-height:1em}</style></head>
+<body><form method="post" action="/acesso"><svg viewBox="0 0 64 64"><use href="/marca/coroa.svg#coroa"/></svg><h1>Acesso reservado</h1><p>O canal está em fase de testes.</p>
+<input type="password" name="senha" placeholder="Palavra-passe" autofocus required><button>Entrar</button><p class="e">${erroMsg}</p></form></body></html>`;
+if (SENHA_SITE) {
+  app.post("/acesso", express.urlencoded({ extended: false }), (req, res) => {
+    const dada = String(req.body?.senha || "");
+    const ok = dada.length === SENHA_SITE.length && timingSafeEqual(Buffer.from(dada), Buffer.from(SENHA_SITE));
+    if (!ok) return res.status(401).type("html").send(PAGINA_ACESSO("Palavra-passe errada."));
+    res.setHeader("Set-Cookie", `regalis_acesso=${marcaAcesso()}; Path=/; HttpOnly; SameSite=Lax; Max-Age=${60 * 60 * 24 * 30}${req.secure ? "; Secure" : ""}`);
+    res.redirect(303, "/");
+  });
+  app.use((req, res, next) => {
+    const livre = req.path === "/saude" || req.path === "/marca/coroa.svg" || req.path.startsWith("/admin") || req.path.startsWith("/api/admin");
+    if (livre || lerCookie(req, "regalis_acesso") === marcaAcesso() || sessaoValida(req)) return next();
+    if (req.path.startsWith("/api/") || req.path.startsWith("/media/")) return erro(res, 401, "Acesso reservado");
+    res.status(401).type("html").send(PAGINA_ACESSO());
+  });
+}
+
 // ---------- uploads ----------
 const TIPOS_OK = /^(image\/(jpeg|png|webp|gif|svg\+xml)|video\/(mp4|webm|quicktime)|audio\/(mpeg|mp4|ogg|wav)|application\/pdf)$/;
 const upload = multer({

@@ -26,7 +26,7 @@ export const TEMAS = [
   {
     slug: "palacios-e-patrimonio", nome: "Palácios e Património", ordem: 5, cor: "#5b3f7a",
     descricao: "Palácios, castelos, coches, joias da coroa e coleções reais, em Portugal e lá fora.",
-    palavras: ["palacio*", "castelo*", "paco ducal", "vila vicosa", "queluz", "mafra", "sintra", "pena", "ajuda", "museu dos coches", "joias da coroa", "tesouro real", "coroa*", "coleccao real", "colecao real", "real fabrica", "patrimonio real", "versalhes", "escorial"],
+    palavras: ["palacio*", "paco ducal", "paco real", "vila vicosa", "palacio de queluz", "palacio nacional", "palacio da pena", "palacio da ajuda", "palacio de mafra", "convento de mafra", "palacio de sintra", "museu dos coches", "joias da coroa", "tesouro real", "coroa*", "coleccao real", "colecao real", "real fabrica", "patrimonio real", "versalhes", "escorial"],
   },
   {
     slug: "cerimonias-e-tradicoes", nome: "Cerimónias e Tradições", ordem: 6, cor: "#8c1f5e",

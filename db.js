@@ -127,6 +127,29 @@ export const DEFINICOES_INICIAIS = {
   cor_destaque: "#b08d3c",
 };
 
+// Correções aplicadas uma única vez a bases de dados já existentes
+const MIGRACOES = [
+  ["2026-12-12-palavras-palacios", async () => {
+    const t = TEMAS.find((x) => x.slug === "palacios-e-patrimonio");
+    await q("update temas set palavras=$1 where slug=$2", [t.palavras, t.slug]);
+    const yt = FONTES.find((x) => x.id === "yt-euronews"); const wc = FONTES.find((x) => x.id === "wc-docs-reis");
+    await q("update fontes set config=$2 where id=$1", [yt.id, yt.config]);
+    await q("update fontes set config=$2 where id=$1", [wc.id, wc.config]);
+    await q("delete from conteudos where fonte_id in ('wc-docs-reis','yt-euronews') and origem='auto'");
+    await q("delete from conteudos where origem='auto' and formato='noticia' and (titulo ~* 'futebol|vit[oó]ria (sc|de guimar)|benfica|sporting|fc porto|treinador|golo')");
+  }],
+];
+async function migrar() {
+  let n = 0;
+  for (const [nome, fn] of MIGRACOES) {
+    if (await one("select 1 from definicoes where chave=$1", ["_mig_" + nome])) continue;
+    await fn();
+    await q("insert into definicoes (chave,valor) values ($1,'true')", ["_mig_" + nome]);
+    n++;
+  }
+  return n;
+}
+
 export async function preparar() {
   await q(ESTRUTURA);
   await anunciosSemente();
@@ -149,6 +172,7 @@ export async function preparar() {
         [a.titulo, a.resumo, a.texto, a.tema, a.casa, a.epoca, !!a.destaque]);
     await q("insert into definicoes (chave,valor) values ('_artigos_semeados','true') on conflict do nothing");
   }
+  return { migracoes: await migrar() };
 }
 
 async function anunciosSemente() {

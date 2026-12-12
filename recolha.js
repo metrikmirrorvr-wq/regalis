@@ -129,6 +129,9 @@ export function extrairPesquisaYoutube(html) {
 
 // Palavras que mostram que um vídeo de uma pesquisa fala mesmo de monarquia.
 const PALAVRAS_MONARQUIA = ["rei", "reis", "rainha", "rainhas", "monarquia", "monarquic*", "monarca*", "dinastia*", "principe*", "princesa*", "infante", "infanta", "duque*", "duquesa*", "coroa*", "realeza", "real familia", "familia real", "casa real", "regicidio", "imperador*", "imperatriz", "palacio*", "paco", "braganca", "afonso henriques", "aljubarrota", "restauracao", "royal*", "king*", "queen*", "prince*", "princess*", "monarch*", "dynasty", "palace", "crown", "coronation", "aclamacao", "d. carlos", "d. sebastiao", "d. manuel", "d. joao", "d. maria", "d. pedro", "d. duarte", "d. dinis", "d. afonso", "d. amelia", "d. luis"];
+// Ruído que nunca entra (desporto com nomes de reis, etc.). Mais palavras em config.excluir de cada fonte.
+const EXCLUIR = ["futebol", "golo*", "benfica", "sporting", "fc porto", "vitoria sc", "vitoria de guimaraes", "treinador", "liga portugal", "i liga", "champions"];
+export const ehRuido = (texto, extra = []) => { const t = norm(texto); return [...EXCLUIR, ...extra].some((p) => contem(t, p)); };
 export const falaDeMonarquia = (texto) => { const t = norm(texto); return PALAVRAS_MONARQUIA.some((p) => contem(t, p)); };
 
 // ---------- um leitor por tipo de fonte ----------
@@ -243,6 +246,7 @@ export async function recolher({ motivo = "agendada", apenas = null } = {}) {
           if (!it.titulo) continue;
           const texto = `${it.titulo} ${it.resumo || ""}`;
           let tema = f.tema || classificarTema(texto, temas);
+          if (ehRuido(texto, f.config?.excluir || [])) continue;
           if (f.config?.filtrar && !falaDeMonarquia(texto)) continue; // pesquisas: só o que fala de monarquia
           if (!tema && f.config?.soComPalavras) continue; // canais gerais: só o que fala de monarquia
           if (f.config?.soComPalavras && !classificarTema(texto, temas)) continue;

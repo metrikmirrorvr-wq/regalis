@@ -40,7 +40,7 @@ export const FONTES = [
   { id: "yt-parques-sintra", casa: "Portugal", nome: "Parques de Sintra", tipo: "youtube", formato: "video", tema: "palacios-e-patrimonio", config: { canalId: "UC36ounhj0QFRA6JvZ-KtfBQ", maxVideos: 6 } },
   { id: "yt-hrp", casa: "Reino Unido", nome: "Historic Royal Palaces", tipo: "youtube", formato: "video", tema: "palacios-e-patrimonio", config: { canalId: "UCdlktQvYRPgMVyvf_u-uZxA", maxVideos: 6 } },
   { id: "yt-royal-collection", casa: "Reino Unido", nome: "Royal Collection Trust", tipo: "youtube", formato: "video", tema: "palacios-e-patrimonio", config: { canalId: "UCd_iga_1L2crl4itLohRCLg", maxVideos: 6 } },
-  { id: "yt-euronews", nome: "Euronews em Português (só realeza)", tipo: "youtube", formato: "video", tema: "", config: { canalId: "UCUmEPYxmnyQDeRUcFkslmQw", maxVideos: 4, soComPalavras: true } },
+  { id: "yt-euronews", nome: "Euronews em Português (só realeza)", tipo: "youtube", formato: "video", tema: "", config: { canalId: "UCUmEPYxmnyQDeRUcFkslmQw", maxVideos: 4, soComPalavras: true, filtrar: true } },
 
   // ---------- Pesquisas no YouTube (com YOUTUBE_API_KEY usa a API oficial; sem chave lê a página de pesquisa) ----------
   // "filtrar": só entram vídeos cujo título/descrição fale de monarquia.
@@ -85,5 +85,5 @@ export const FONTES = [
   { id: "wc-casa-real", casa: "Portugal", nome: "Commons · Casa de Bragança", tipo: "commons", formato: "foto", tema: "casa-real-portuguesa", config: { consulta: "House of Braganza filetype:bitmap", max: 4 } },
   { id: "wc-coches", casa: "Portugal", nome: "Commons · Museu dos Coches", tipo: "commons", formato: "foto", tema: "palacios-e-patrimonio", config: { consulta: "Museu Nacional dos Coches filetype:bitmap", max: 4 } },
   { id: "wc-docs-carta", casa: "Portugal", nome: "Commons · Documentos da monarquia constitucional", tipo: "commons", formato: "documento", tema: "arquivo-real", config: { consulta: "filemime:application/pdf (Carta Constitucional OR monarchia portugueza)", max: 4 } },
-  { id: "wc-docs-reis", casa: "Portugal", nome: "Commons · Livros antigos sobre reis de Portugal", tipo: "commons", formato: "documento", tema: "arquivo-real", config: { consulta: "filemime:application/pdf (\"reis de Portugal\" OR \"chronica\" rei)", max: 4 } },
+  { id: "wc-docs-reis", casa: "Portugal", nome: "Commons · Livros antigos sobre reis de Portugal", tipo: "commons", formato: "documento", tema: "arquivo-real", config: { consulta: "filemime:application/pdf (\"Chronica de el-rei\" OR \"Chronica del rei\" OR \"reis de Portugal\" OR \"rainha de Portugal\")", max: 4 } },
 ];

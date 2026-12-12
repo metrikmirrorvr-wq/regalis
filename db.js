@@ -138,6 +138,7 @@ const MIGRACOES = [
     await q("delete from conteudos where fonte_id in ('wc-docs-reis','yt-euronews') and origem='auto'");
     await q("delete from conteudos where origem='auto' and formato='noticia' and (titulo ~* 'futebol|vit[oó]ria (sc|de guimar)|benfica|sporting|fc porto|treinador|golo')");
   }],
+  ["2026-12-12-recolher-pesquisas-youtube", async () => {}], // só força uma nova recolha no arranque
 ];
 async function migrar() {
   let n = 0;

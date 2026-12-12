@@ -80,7 +80,7 @@ app.get("/api/site", assincrono(async (req, res) => {
   const [temas, programas, anuncios, contagens] = await Promise.all([
     all("select slug, nome, descricao, cor, ordem, imagem from temas where ativo order by ordem, nome"),
     all("select id, hora, titulo, descricao, temas, casas, formatos, dias from programas where ativo order by hora"),
-    all("select id, titulo, texto, link, rotulo, imagem from anuncios where ativo order by ordem, id"),
+    all("select id, titulo, texto, link, rotulo, imagem, fundo, estilo from anuncios where ativo order by ordem, id"),
     all("select formato, count(*)::int n from conteudos where estado='publicado' group by formato"),
   ]);
   const ultima = await one("select fim from recolhas where fim is not null order by id desc limit 1");
@@ -286,7 +286,7 @@ function crud(tabela, chave, campos, { ordem = chave, comImagem = false, depoisL
 admin.use("/temas", crud("temas", "slug", { slug: "texto", nome: "texto", descricao: "texto", cor: "texto", ordem: "int", ativo: "bool", palavras: "lista" }, { ordem: "ordem, nome", comImagem: true }));
 admin.use("/fontes", crud("fontes", "id", { id: "texto", nome: "texto", tipo: "texto", formato: "texto", tema: "texto", casa: "texto", config: "json", ativa: "bool", publicar_auto: "bool" }, { ordem: "tipo, id" }));
 admin.use("/programas", crud("programas", "id", { hora: "texto", titulo: "texto", descricao: "texto", temas: "lista", casas: "lista", formatos: "lista", dias: "texto", ativo: "bool" }, { ordem: "hora" }));
-admin.use("/anuncios", crud("anuncios", "id", { titulo: "texto", texto: "texto", link: "texto", rotulo: "texto", ativo: "bool", ordem: "int" }, { ordem: "ordem, id", comImagem: true }));
+admin.use("/anuncios", crud("anuncios", "id", { titulo: "texto", texto: "texto", link: "texto", rotulo: "texto", fundo: "texto", estilo: "texto", ativo: "bool", ordem: "int" }, { ordem: "ordem, id", comImagem: true }));
 
 admin.get("/definicoes", assincrono(async (req, res) => res.json(await definicoes())));
 admin.put("/definicoes", assincrono(async (req, res) => {

@@ -87,6 +87,8 @@ create table if not exists programas (
 );
 alter table programas add column if not exists casas text[] default '{}';
 alter table fontes add column if not exists casa text default '';
+alter table anuncios add column if not exists fundo text default '';
+alter table anuncios add column if not exists estilo text default 'imagem';
 create table if not exists anuncios (
   id serial primary key,
   titulo text not null,
@@ -127,6 +129,7 @@ export const DEFINICOES_INICIAIS = {
 
 export async function preparar() {
   await q(ESTRUTURA);
+  await anunciosSemente();
   const n = await one("select count(*)::int n from temas");
   if (n.n === 0) {
     for (const t of TEMAS)
@@ -146,12 +149,32 @@ export async function preparar() {
         [a.titulo, a.resumo, a.texto, a.tema, a.casa, a.epoca, !!a.destaque]);
     await q("insert into definicoes (chave,valor) values ('_artigos_semeados','true') on conflict do nothing");
   }
+}
+
+async function anunciosSemente() {
   if ((await one("select count(*)::int n from anuncios")).n === 0) {
     await q("insert into anuncios (titulo,texto,link,rotulo,ordem) values ($1,$2,$3,$4,1),($5,$6,$7,$8,2)", [
       "Anuncie connosco", "Chegue a um público interessado em história, património e tradição.", "#anunciar", "Anunciar",
       "Patrocine um programa", "Associe a sua marca a um programa da grelha, como patrocinador exclusivo ou partilhado.", "#anunciar", "Saber mais",
     ]);
   }
+  await anunciosV2();
+}
+
+const ANUNCIOS_V2 = [
+  { ordem: 1, estilo: "imagem", fundo: "linear-gradient(120deg,#3a0a10,#7a1420 60%,#a8332a)", imagem: "/anuncios/porto-reis-de-portugal.jpg", titulo: "Portugal 880 Anos · Reis de Portugal", texto: "Uma viagem pela coroa de Portugal, em forma de vinho. Porto Tawny Special Reserve, edição limitada.", link: "https://winecolors.pt/#porto", rotulo: "winecolors.pt" },
+  { ordem: 2, estilo: "imagem", fundo: "linear-gradient(120deg,#f4efe6,#ffffff)", imagem: "/anuncios/porto-1143-vermelho.jpg", titulo: "Portugal Since 1143", texto: "Vinho do Porto em edições que honram a história de Portugal.", link: "https://winecolors.pt/#porto", rotulo: "winecolors.pt" },
+  { ordem: 3, estilo: "imagem", fundo: "linear-gradient(120deg,#f4efe6,#ffffff)", imagem: "/anuncios/porto-camoes-500.jpg", titulo: "Camões 500 Anos · Os Lusíadas", texto: "1524–2024. O génio maior da língua portuguesa, em forma de vinho.", link: "https://winecolors.pt/#porto", rotulo: "winecolors.pt" },
+  { ordem: 4, estilo: "logo", fundo: "#080e21", imagem: "/anuncios/domai.png", titulo: "Conheça a DOM AI", texto: "Soluções com inteligência artificial para a sua organização.", link: "https://www.domai.pt", rotulo: "domai.pt" },
+  { ordem: 5, estilo: "imagem", fundo: "linear-gradient(120deg,#f4efe6,#ffffff)", imagem: "/anuncios/porto-1143-verde.jpg", titulo: "Portugal Since 1143", texto: "Os brasões de Portugal numa edição de Vinho do Porto.", link: "https://winecolors.pt/#porto", rotulo: "winecolors.pt" },
+];
+async function anunciosV2() {
+  if (await one("select 1 from definicoes where chave='_anuncios_v2'")) return;
+  await q("update anuncios set titulo='Anuncie connosco' where titulo='Anuncie na Regalis'");
+  await q("update anuncios set ordem = ordem + 10, estilo = 'texto', fundo = 'linear-gradient(120deg,#14234b,#1e3366 60%,#6e1423)'");
+  for (const a of ANUNCIOS_V2)
+    await q("insert into anuncios (titulo,texto,link,rotulo,imagem,ordem,fundo,estilo) values ($1,$2,$3,$4,$5,$6,$7,$8)", [a.titulo, a.texto, a.link, a.rotulo, a.imagem, a.ordem, a.fundo, a.estilo]);
+  await q("insert into definicoes (chave,valor) values ('_anuncios_v2','true')");
 }
 
 export async function definicoes() {

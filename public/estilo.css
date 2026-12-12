@@ -99,14 +99,30 @@ h3 { font-family: var(--titulo); }
 .lista-prog button:hover, .lista-prog button.atual { background: #ead9b4; }
 .lista-prog img { width: 74px; aspect-ratio: 16/9; object-fit: cover; border-radius: 2px; }
 
-/* anúncios */
-.anuncios { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; padding: 26px 0 0; }
-.anuncio { border: 1px solid var(--linha); background: var(--papel); padding: 16px 18px; border-radius: 3px; position: relative; }
-.anuncio::before { content: "Publicidade"; position: absolute; top: -9px; left: 12px; background: var(--marfim); padding: 0 6px; font: 600 11px var(--ui); letter-spacing: .14em; color: var(--cinza); text-transform: uppercase; }
-.anuncio b { font: 600 20px var(--titulo); color: var(--azul); display: block; }
-.anuncio p { margin: 4px 0 8px; font-size: 15px; color: var(--cinza); }
-.anuncio a { font: 600 14px var(--ui); letter-spacing: .1em; color: var(--bordeaux); }
-.anuncio img { max-height: 70px; margin-bottom: 8px; }
+/* publicidade (carrossel) */
+.pub { position: relative; margin-top: 26px; border: 1px solid var(--ouro); border-radius: 4px; overflow: hidden; box-shadow: var(--sombra); }
+.pub-rotulo { position: absolute; top: 10px; right: 12px; z-index: 2; font: 600 10px var(--ui); letter-spacing: .18em; text-transform: uppercase; color: #fff; background: rgba(20, 20, 30, .45); padding: 2px 8px; border-radius: 10px; }
+.pub-faixa { display: flex; transition: transform .7s ease; }
+.pub-slide { flex: 0 0 100%; min-height: 230px; display: flex; align-items: center; gap: 34px; padding: 22px 40px 34px; overflow: hidden; }
+.pub-slide.claro { color: var(--tinta); }
+.pub-slide.escuro { color: #f4ead8; }
+.pub-texto { flex: 1; display: flex; flex-direction: column; gap: 8px; align-items: flex-start; }
+.pub-texto b { font: 500 34px/1.1 var(--titulo); }
+.pub-slide.claro .pub-texto b { color: var(--bordeaux); }
+.pub-texto span { font-size: 17px; opacity: .9; max-width: 520px; }
+.pub-texto i { font: 600 14px var(--ui); letter-spacing: .12em; font-style: normal; padding: 8px 18px; border-radius: 22px; margin-top: 6px; background: var(--ouro); color: #fff; }
+.pub-slide.estilo-logo .pub-texto i { background: #f3e9d6; color: #0b1228; }
+.pub-imagem { height: 200px; width: auto; max-width: 55%; object-fit: contain; flex: none; }
+.estilo-imagem.escuro .pub-imagem { height: 210px; border-radius: 2px; box-shadow: 0 8px 24px rgba(0,0,0,.35); }
+.pub-logo { height: 70px; width: auto; flex: none; }
+.pub-pontos { position: absolute; bottom: 10px; left: 0; right: 0; display: flex; justify-content: center; gap: 7px; }
+.pub-pontos button { width: 9px; height: 9px; border-radius: 6px; border: 0; padding: 0; background: rgba(140,130,110,.55); transition: width .2s; }
+.pub-pontos button.ativo { width: 26px; background: var(--ouro); }
+@media (max-width: 760px) {
+  .pub-slide { flex-direction: column; align-items: flex-start; gap: 14px; padding: 30px 22px 34px; }
+  .pub-imagem { max-width: 100%; height: 150px; align-self: center; }
+  .pub-texto b { font-size: 26px; }
+}
 
 /* filtros */
 .filtros { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-bottom: 24px; }

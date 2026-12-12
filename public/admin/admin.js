@@ -392,7 +392,7 @@ async function fontes() {
 async function anuncios() {
   const lista = await api("/anuncios");
   P.innerHTML = `
-    <div class="cab"><div><h1>Anúncios</h1><p>Os cartões de publicidade por baixo da emissão.</p></div><button class="b principal" id="novo-an">+ Novo anúncio</button></div>
+    <div class="cab"><div><h1>Anúncios</h1><p>O carrossel de publicidade por baixo da emissão. Os anúncios passam por ordem, de 7 em 7 segundos.</p></div><button class="b principal" id="novo-an">+ Novo anúncio</button></div>
     <div id="ficha-an"></div>
     <table class="tabela"><thead><tr><th>Ordem</th><th></th><th>Anúncio</th><th>Link</th><th>Ativo</th><th></th></tr></thead><tbody>
     ${lista.map((a) => `<tr><td>${a.ordem}</td><td>${a.imagem ? `<img class="mini" src="${esc(a.imagem)}" alt="">` : ""}</td><td><b>${esc(a.titulo)}</b><div style="color:#888">${esc(a.texto)}</div></td><td>${esc(a.link)}</td><td>${a.ativo ? "Sim" : "Não"}</td><td><button class="b pequeno" data-editar="${a.id}">Editar</button></td></tr>`).join("")}
@@ -406,6 +406,9 @@ async function anuncios() {
       <label>Texto do link<input name="rotulo" value="${esc(a.rotulo)}" placeholder="Saber mais"></label>
       <label>Imagem / logótipo<input type="file" name="imagem_up" accept="image/*"></label>
       <label>Ordem<input type="number" name="ordem" value="${a.ordem}"></label>
+      <label>Estilo<select name="estilo">${[["imagem", "Imagem grande à direita"], ["logo", "Logótipo à esquerda"], ["texto", "Só texto"]].map(([k, v]) => `<option value="${k}" ${k === a.estilo ? "selected" : ""}>${v}</option>`).join("")}</select></label>
+      <label>Fundo <small>cor ou gradiente CSS, ex.: #080e21</small><input name="fundo" value="${esc(a.fundo)}" placeholder="#14234b"></label>
+      ${a.imagem ? `<div class="largo"><img class="previa" src="${esc(a.imagem)}" alt=""></div>` : ""}
       <label class="linha-check"><input type="checkbox" name="ativo" ${a.ativo ? "checked" : ""}> Ativo</label>
       <div class="rodape-form">${novo ? "<span></span>" : `<button type="button" class="b perigo" id="apagar-an">Apagar</button>`}<div style="display:flex;gap:8px"><button type="button" class="b" id="cancelar">Cancelar</button><button class="b principal">Gravar</button></div></div></form>`;
     const f = $("#fa");

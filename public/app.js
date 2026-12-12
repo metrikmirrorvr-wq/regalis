@@ -41,7 +41,7 @@ async function iniciar() {
   const redes = Object.entries(d.redes || {}).filter(([, v]) => v);
   $("#redes").innerHTML = redes.map(([k, v]) => `<a href="${esc(v)}" target="_blank" rel="noopener">${esc(k[0].toUpperCase() + k.slice(1))}</a>`).join("");
   if (SITE.ultimaRecolha) $("#atualizado").textContent = "Atualizado " + haQuanto(SITE.ultimaRecolha);
-  $("#anuncios").innerHTML = SITE.anuncios.map((a) => `<div class="anuncio">${a.imagem ? `<img src="${esc(a.imagem)}" alt="">` : ""}<b>${esc(a.titulo)}</b><p>${esc(a.texto)}</p>${a.link ? `<a href="${esc(a.link)}" ${/^https?:/.test(a.link) ? 'target="_blank" rel="noopener sponsored"' : ""}>${esc(a.rotulo || "Saber mais")} →</a>` : ""}</div>`).join("");
+  montarPublicidade(SITE.anuncios);
 
   montarGrelha();
   carregarDestaques();
@@ -54,6 +54,35 @@ async function iniciar() {
   ultimas();
   const m = location.pathname.match(/^\/c\/(\d+)/);
   if (m) abrir(Number(m[1]));
+}
+
+// ---------- publicidade (carrossel) ----------
+function montarPublicidade(lista) {
+  if (!lista.length) return;
+  const externo = (l) => /^https?:/.test(l || "");
+  $("#pub-faixa").innerHTML = lista.map((a, i) => {
+    const claro = /#f|#e|#fff|white/i.test(a.fundo || "") && !/#0|#1|#2|#3|#5|#6|#7/i.test((a.fundo || "").slice(0, 30));
+    const tag = a.link ? "a" : "div";
+    const attrs = a.link ? `href="${esc(a.link)}" ${externo(a.link) ? 'target="_blank" rel="noopener sponsored"' : ""}` : "";
+    return `<${tag} ${attrs} class="pub-slide estilo-${esc(a.estilo || "imagem")} ${claro ? "claro" : "escuro"}" style="background:${esc(a.fundo || "var(--azul)")}" aria-label="Anúncio ${i + 1} de ${lista.length}: ${esc(a.titulo)}">
+      ${a.imagem && a.estilo === "logo" ? `<img class="pub-logo" src="${esc(a.imagem)}" alt="">` : ""}
+      <div class="pub-texto"><b>${esc(a.titulo)}</b>${a.texto ? `<span>${esc(a.texto)}</span>` : ""}${a.rotulo ? `<i>${esc(a.rotulo)}</i>` : ""}</div>
+      ${a.imagem && a.estilo !== "logo" ? `<img class="pub-imagem" src="${esc(a.imagem)}" alt="" loading="lazy">` : ""}
+    </${tag}>`;
+  }).join("");
+  $("#pub-pontos").innerHTML = lista.length > 1 ? lista.map((_, i) => `<button aria-label="Anúncio ${i + 1}" data-pub="${i}"></button>`).join("") : "";
+  $("#pub").classList.remove("esconder");
+  let atual = 0, parado = false;
+  const ir = (i) => {
+    atual = (i + lista.length) % lista.length;
+    $("#pub-faixa").style.transform = `translateX(-${atual * 100}%)`;
+    document.querySelectorAll("#pub-pontos button").forEach((b, j) => b.classList.toggle("ativo", j === atual));
+  };
+  ir(0);
+  $("#pub-pontos").onclick = (e) => { const b = e.target.closest("button"); if (b) ir(Number(b.dataset.pub)); };
+  $("#pub").onmouseenter = () => (parado = true);
+  $("#pub").onmouseleave = () => (parado = false);
+  if (lista.length > 1) setInterval(() => { if (!parado && !document.hidden) ir(atual + 1); }, 7000);
 }
 
 // ---------- grelha e emissão ----------

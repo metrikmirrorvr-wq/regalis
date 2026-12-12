@@ -264,6 +264,7 @@ export async function recolher({ motivo = "agendada", apenas = null } = {}) {
     }
     await q("update recolhas set fim=now(), novos=$2, erros=$3 where id=$1", [reg.id, novos, JSON.stringify(erros)]);
     console.log(`[recolha] ${novos} conteúdos novos, ${erros.length} fontes com erro`);
+    for (const e of erros) console.log(`[recolha] erro em ${e.fonte}: ${e.erro}`);
     return { novos, erros };
   })();
   try { return await aCorrer; } finally { aCorrer = null; }

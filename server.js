@@ -336,6 +336,7 @@ app.listen(PORTA, () => console.log(`Regalis a correr na porta ${PORTA}`));
 setInterval(verificarAgenda, 30 * 1000);
 // Primeira recolha logo ao arrancar se a última tiver mais de 20 horas (ou nunca tiver havido)
 setTimeout(async () => {
-  const u = await one("select inicio from recolhas order by id desc limit 1").catch(() => null);
+  const u = await one("select inicio, novos, erros from recolhas order by id desc limit 1").catch(() => null);
+  if (u) console.log(`[arranque] última recolha ${u.inicio?.toISOString?.()}: ${u.novos} novos; erros: ${(u.erros || []).map((e) => e.fonte + " (" + e.erro + ")").join(", ") || "nenhum"}`);
   if (!u || Date.now() - new Date(u.inicio).getTime() > 20 * 3600 * 1000) recolher({ motivo: "arranque" }).catch((e) => console.error(e));
 }, 5000);
